@@ -1,0 +1,42 @@
+export interface ArchiveProject {
+  id: string;
+  number: number;
+  name: string;
+  tag: string;
+  description: string;
+  stack: string[];
+  repo: string;
+  /** Only set true once you've verified this repo is actually public on github.com/sat1828 (Part 21). */
+  public: boolean;
+}
+
+export const archiveProjects: ArchiveProject[] = [
+  { id: "sitebook", number: 1, name: "SiteBook", tag: "Construction Tech", description: "MERN compliance/payroll platform for India's informal construction labour force. MongoDB aggregation wage engine, PWA offline sync, WhatsApp payslip dispatch.", stack: ["MongoDB", "Express", "React", "Node.js"], repo: "sitebook", public: true },
+  { id: "clinicflow", number: 2, name: "ClinicFlow", tag: "HealthTech", description: "Next.js/Prisma practice management for small Indian clinics — scheduling, consultation notes, billing in one App Router codebase.", stack: ["Next.js", "Prisma", "PostgreSQL", "TypeScript"], repo: "clinicflow", public: true },
+  { id: "medichain", number: 3, name: "MediChain", tag: "HealthTech", description: "Kafka event-driven hospital pharmacy inventory. Claude-based demand forecasting, full Prometheus/Grafana observability stack.", stack: ["Kafka", "Python", "Prometheus", "Grafana"], repo: "medichain", public: true },
+  { id: "printeros", number: 4, name: "PrinterOS", tag: "Vertical SaaS", description: "Zero-dependency vanilla-JS OS for small print shops. Claude parses Hinglish WhatsApp orders into structured jobs; GST-compliant invoicing.", stack: ["JavaScript", "Node.js", "SQLite"], repo: "printeros", public: true },
+  { id: "talentcircuit", number: 5, name: "TalentCircuit", tag: "HR Tech", description: "pgvector internal talent marketplace matching employees to roles by embedded skill similarity, with Claude-generated gap analysis.", stack: ["pgvector", "PostgreSQL", "FastAPI"], repo: "talentcircuit", public: true },
+  { id: "grantscout", number: 6, name: "GrantScout", tag: "Social Impact", description: "AI grant-matching platform for Indian NGOs — pgvector HNSW retrieval plus Claude fit-scoring and draft proposal generation.", stack: ["pgvector", "Python", "FastAPI"], repo: "grantscout", public: true },
+  { id: "guardianshield", number: 7, name: "GuardianShield", tag: "Research", description: "N=60 primary research study on content-moderator burnout using validated clinical instruments (MBI-GS9, PHQ-9, PCL-5).", stack: ["Python", "SPSS", "Research Design"], repo: "guardianshield", public: true },
+  { id: "pulsedesk", number: 8, name: "PulseDesk", tag: "HR Tech", description: "Privacy-conscious passive burnout detection from Slack metadata — SHA-256 identity hashing, four NLP biomarkers.", stack: ["Python", "NLP", "Slack API"], repo: "pulsedesk", public: true },
+  { id: "veritaswatch", number: 9, name: "VeritasWatch", tag: "Trust & Safety", description: "Six-signal, research-grounded content triage scorer with live-adjustable routing thresholds.", stack: ["Python", "FastAPI", "React"], repo: "veritaswatch", public: true },
+  { id: "policymap", number: 10, name: "PolicyMap", tag: "Policy Research", description: "Primary-source comparative audit of content moderation policy across YouTube, Meta, TikTok, and Reddit — 42 verbatim citations.", stack: ["Research", "Policy Analysis"], repo: "policymap", public: true },
+  { id: "leaselens", number: 11, name: "LeaseLens", tag: "LegalTech", description: "AI rental-agreement auditor citing India's Model Tenancy Act 2021 — fairness scoring, counter-proposal generation.", stack: ["LangChain", "Python", "React"], repo: "leaselens", public: true },
+  { id: "debtwise", number: 12, name: "DebtWise", tag: "LegalTech", description: "FDCPA debt negotiation tool — deterministic statute-of-limitations logic plus a real-time Socket.IO live call coach.", stack: ["Socket.IO", "Node.js", "React"], repo: "debtwise", public: true },
+  { id: "reviseiq", number: 13, name: "ReviseIQ", tag: "EdTech", description: "Claude's vision API reads handwritten exam papers and generates a 3-day personalised revision plan.", stack: ["Claude Vision API", "Python", "FastAPI"], repo: "reviseiq", public: true },
+  { id: "hatelens", number: 14, name: "HateLens", tag: "NLP / Trust & Safety", description: "Hate speech classifier with documented AAVE bias analysis and a policy rationale doc written for non-technical stakeholders.", stack: ["Python", "scikit-learn", "NLP"], repo: "hatelens", public: true },
+  { id: "kisanvaani", number: 15, name: "KisanVaani", tag: "AgriTech", description: "Multilingual (including Odia) agricultural advisory agent for Indian farming households.", stack: ["Python", "LangChain", "FastAPI"], repo: "kisanvaani", public: true },
+  { id: "supplyradar", number: 16, name: "SupplyRadar", tag: "Supply Chain", description: "Claude-scored geopolitical/weather/port-delay risk intelligence with dual-network-isolated production architecture.", stack: ["Python", "Docker", "FastAPI"], repo: "supplyradar", public: true },
+  { id: "rideshare", number: 17, name: "RideShare", tag: "Transportation", description: "Campus carpooling with a from-scratch Haversine + point-to-segment spatial matching algorithm — zero paid APIs.", stack: ["Python", "React", "PostgreSQL"], repo: "rideshare", public: true },
+  { id: "handoffai", number: 18, name: "HandOffAI", tag: "Dev Tools", description: "AI-generated developer handoff briefs using dual LLMs (Claude + GPT-4o), live Kanban and sprint analytics.", stack: ["Claude API", "OpenAI API", "React"], repo: "handoffai", public: true },
+  { id: "kiranaflow", number: 19, name: "KiranaFlow", tag: "Retail Tech", description: "WhatsApp-first ordering, AI demand forecasting, and GPS delivery tracking built for India's kirana stores.", stack: ["Node.js", "WhatsApp API", "React"], repo: "kiranaflow", public: true },
+  { id: "billboardeye", number: 20, name: "Billboard Eye", tag: "GovTech / CV", description: "Firebase Genkit multimodal pipeline detecting billboard compliance violations from a photo plus GPS coordinates.", stack: ["Firebase Genkit", "Computer Vision"], repo: "billboard-eye", public: true },
+  { id: "funnhub", number: 21, name: "FunnHub", tag: "Web", description: "Early vanilla HTML/CSS/JS entertainment aggregator — foundational frontend work, included for the contrast it gives later projects.", stack: ["HTML", "CSS", "JavaScript"], repo: "funnhub", public: true },
+  { id: "yoursaathi", number: 22, name: "YourSaathi", tag: "GovTech / RAG", description: "LangChain + FAISS + Groq RAG chatbot answering Indian citizenship FAQ queries, grounded in retrieved documents only.", stack: ["LangChain", "FAISS", "Groq"], repo: "yoursaathi", public: true },
+  { id: "ai-refactor", number: 23, name: "AI Code Refactoring Tool", tag: "Dev Productivity", description: "LLM-powered Python tool for automated refactoring, linting, and codebase standardisation with a continuous-testing pipeline.", stack: ["Python", "LLM APIs", "CI/CD"], repo: "ai-code-refactoring-tool", public: true },
+  { id: "lingo-bot", number: 24, name: "Lingo-Bot", tag: "Assistive Tech", description: "CNN-LSTM real-time sign-language-to-speech recognition system using OpenCV frame processing.", stack: ["TensorFlow", "OpenCV", "Python"], repo: "lingo-bot", public: true },
+  { id: "satellite-image", number: 25, name: "Satellite Image Processing", tag: "Computer Vision", description: "Deep learning urban land-use classification from satellite imagery, with a full preprocessing/augmentation pipeline.", stack: ["TensorFlow", "Python", "OpenCV"], repo: "satellite-image-processing", public: true },
+  { id: "eco-impact", number: 26, name: "Eco-Impact Insights", tag: "Data Viz", description: "Interactive Tableau dashboards analysing environmental and sustainability indicators for policy decision-making.", stack: ["Tableau", "Data Analysis"], repo: "eco-impact-insights", public: true },
+  { id: "crime-rate", number: 27, name: "Crime Rate Prediction", tag: "Predictive Analytics", description: "ML models trained on historical crime data to predict high-risk hotspots, with comparative model evaluation.", stack: ["scikit-learn", "Python", "Pandas"], repo: "crime-rate-prediction", public: true },
+  { id: "voice-gender-age", number: 28, name: "Voice-Based Gender & Age Classification", tag: "Audio ML", description: "Classification models predicting gender and age from voice recordings using extracted audio features.", stack: ["scikit-learn", "librosa", "Python"], repo: "voice-gender-age-classification", public: true },
+];

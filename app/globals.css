@@ -1,0 +1,423 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #F7F5F1;
+  --surface: #FFFFFF;
+  --surface-2: #EFEBE4;
+  --surface-3: #E4DECF;
+
+  --ink: #16140F;
+  --muted: #6B6558;
+  --subtle: #A29C8C;
+
+  --border: rgba(22,20,15,0.09);
+  --border-strong: rgba(22,20,15,0.18);
+
+  --accent: #B8622B;
+  --accent-light: #D98A4F;
+  --accent-tint: #F2E4D3;
+  --accent-deep: #8C4A1E;
+  --accent-glow: rgba(184,98,43,0.28);
+
+  --ink-blue: #1F3A5F;
+  --ink-blue-light: #3D5C85;
+  --ink-blue-tint: #DEE6EE;
+  --ink-blue-glow: rgba(31,58,95,0.24);
+
+  --success: #4A7A5E;
+  --success-tint: #E1EBE4;
+  --warn: #A8823C;
+  --warn-tint: #F1E8D4;
+  --danger: #9C4A3E;
+  --danger-tint: #F0E0DC;
+
+  --elevate-1: 0 1px 2px rgba(22,20,15,0.04), 0 8px 24px rgba(22,20,15,0.05);
+  --elevate-2: 0 2px 4px rgba(22,20,15,0.06), 0 20px 48px rgba(22,20,15,0.08);
+  --elevate-3: 0 4px 8px rgba(22,20,15,0.08), 0 32px 72px rgba(22,20,15,0.12);
+  --elevate-accent: 0 20px 48px var(--accent-glow);
+  --elevate-inkblue: 0 20px 48px var(--ink-blue-glow);
+
+  --glass-bg: rgba(247,245,241,0.85);
+  --glass-border: rgba(255,255,255,0.4);
+  --glass-blur: blur(18px);
+
+  --text-xs: 11px; --text-sm: 13px; --text-base: 15px; --text-lg: 18px;
+  --text-xl: 22px; --text-2xl: 28px; --text-hero: clamp(48px, 7.5vw, 108px);
+
+  --section-gap: clamp(72px, 9vw, 128px);
+  --radius-sm: 10px; --radius-md: 18px; --radius-lg: 26px; --radius-xl: 34px; --radius-pill: 9999px;
+
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 0.2s; --duration-base: 0.4s; --duration-slow: 0.7s;
+
+  /* ============ FIXED INVERSE (never flips with theme) ============ */
+  /* Used only for surfaces that must always read as "dark card, light text" —
+     e.g. flip-card backs — regardless of whether the page itself is light or dark. */
+  --inverse-bg: #16140F;
+  --inverse-bg-2: #211C14;
+  --inverse-text: #F2EFE9;
+  --inverse-muted: #B9B2A2;
+}
+
+[data-theme="dark"] {
+  --bg: #0E0C09;
+  --surface: #17140F;
+  --surface-2: #201C15;
+  --surface-3: #2A241A;
+  --ink: #F2EFE9;
+  --muted: #9C9385;
+  --subtle: #6B6558;
+  --border: rgba(242,239,233,0.08);
+  --border-strong: rgba(242,239,233,0.16);
+  --accent-tint: rgba(184,98,43,0.16);
+  --ink-blue-tint: rgba(31,58,95,0.24);
+  --success-tint: rgba(74,122,94,0.18);
+  --warn-tint: rgba(168,130,60,0.18);
+  --glass-bg: rgba(23,20,15,0.85);
+  --glass-border: rgba(255,255,255,0.08);
+  --elevate-1: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
+  --elevate-2: 0 2px 4px rgba(0,0,0,0.35), 0 20px 48px rgba(0,0,0,0.4);
+  --elevate-3: 0 4px 8px rgba(0,0,0,0.4), 0 32px 72px rgba(0,0,0,0.5);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  transition: background var(--duration-base) var(--ease-standard), color var(--duration-base) var(--ease-standard);
+}
+
+h1, h2, h3, .font-display { font-family: 'Fraunces', serif; }
+.font-mono { font-family: 'JetBrains Mono', monospace; }
+
+::selection { background: var(--accent); color: white; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+button, [role="button"], a, summary, select {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 10000;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 12px 20px;
+  border-radius: 0 0 8px 0;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+}
+.skip-link:focus { left: 0; }
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--subtle); }
+
+.card-lift {
+  transition: transform var(--duration-base) var(--ease-standard), box-shadow var(--duration-base) var(--ease-standard);
+  box-shadow: var(--elevate-1);
+}
+.card-lift:hover, .card-lift:focus-within {
+  transform: translateY(-6px);
+  box-shadow: var(--elevate-2);
+}
+
+.archive-card { perspective: 1200px; height: 180px; }
+.archive-card-inner {
+  position: relative; width: 100%; height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.55s var(--ease-standard);
+}
+.archive-card:hover .archive-card-inner,
+.archive-card:focus-within .archive-card-inner {
+  transform: rotateY(180deg) scale(1.04);
+}
+.archive-face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: var(--radius-lg); padding: 20px; }
+.archive-face--back {
+  transform: rotateY(180deg);
+  background: linear-gradient(160deg, var(--inverse-bg-2), var(--inverse-bg));
+  color: var(--inverse-text);
+}
+
+.flip-tile { perspective: 1200px; height: 168px; }
+.flip-tile-inner {
+  position: relative; width: 100%; height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.5s var(--ease-standard);
+}
+.flip-tile:hover .flip-tile-inner,
+.flip-tile:focus-within .flip-tile-inner {
+  transform: rotateY(180deg);
+}
+.flip-tile-face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: var(--radius-md); padding: 18px; }
+.flip-tile-face--back {
+  transform: rotateY(180deg);
+  background: linear-gradient(160deg, var(--inverse-bg-2), var(--inverse-bg));
+  color: var(--inverse-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .archive-card:hover .archive-card-inner,
+  .archive-card:focus-within .archive-card-inner,
+  .flip-tile:hover .flip-tile-inner,
+  .flip-tile:focus-within .flip-tile-inner {
+    transform: none;
+  }
+}
+
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+}
+
+.pulse-dot { animation: pulseDot 2s infinite; }
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.shimmer {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+  animation: shimmerMove 1.6s infinite;
+}
+@keyframes shimmerMove { 100% { transform: translateX(100%); } }
+
+/* ============ PROJECT SVG MOTION (all respect prefers-reduced-motion via the
+   global *,*::before,*::after rule above, which forces animation-duration to 0.01ms) ============ */
+@keyframes svgDashFlow { to { stroke-dashoffset: -24; } }
+@keyframes svgPulseSoft { 0%, 100% { opacity: 1; } 50% { opacity: 0.28; } }
+@keyframes svgPulseScale { 0%, 100% { transform: scale(1); opacity: 0.85; } 50% { transform: scale(1.15); opacity: 1; } }
+@keyframes svgFloatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes svgRingExpand {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+@keyframes svgSpinSlow { to { transform: rotate(360deg); } }
+@keyframes svgSpinSlowReverse { to { transform: rotate(-360deg); } }
+@keyframes svgSweep { 0% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 100% { transform: translateX(-6px); } }
+@keyframes svgDrawIn {
+  0% { stroke-dashoffset: var(--draw-len, 240); }
+  60%, 100% { stroke-dashoffset: 0; }
+}
+
+.svg-dash-flow { stroke-dasharray: 6 6; animation: svgDashFlow 2.6s linear infinite; }
+.svg-pulse-soft { animation: svgPulseSoft 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.svg-pulse-scale { animation: svgPulseScale 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.svg-float { animation: svgFloatY 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.svg-ring-ping { animation: svgRingExpand 2.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+.svg-spin-slow { animation: svgSpinSlow 14s linear infinite; transform-box: fill-box; transform-origin: center; }
+.svg-spin-slow-reverse { animation: svgSpinSlowReverse 18s linear infinite; transform-box: fill-box; transform-origin: center; }
+.svg-sweep { animation: svgSweep 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.svg-draw-in { animation: svgDrawIn 3.2s ease-in-out infinite; }
+
+/* Staggered delays so multi-node diagrams feel like a pipeline, not a synchronized blink */
+.svg-delay-1 { animation-delay: 0.15s; }
+.svg-delay-2 { animation-delay: 0.3s; }
+.svg-delay-3 { animation-delay: 0.45s; }
+.svg-delay-4 { animation-delay: 0.6s; }
+.svg-delay-5 { animation-delay: 0.75s; }
+
+/* ============ PREMIUM SURFACE LAYERS ============ */
+/* Ambient blurred gradient fields — used sparingly behind hero/section content for depth.
+   Purely decorative, aria-hidden, and stripped under prefers-reduced-motion's global rule
+   where they use animation. */
+.ambient-field {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+.ambient-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.5;
+}
+[data-theme="dark"] .ambient-blob { opacity: 0.32; }
+
+/* A subtle 1px inner highlight + outer ring used on premium surfaces to fake real depth
+   instead of a single flat drop shadow. */
+.elevate-premium {
+  box-shadow:
+    inset 0 1px 0 0 rgba(255,255,255,0.5),
+    var(--elevate-2);
+}
+[data-theme="dark"] .elevate-premium {
+  box-shadow:
+    inset 0 1px 0 0 rgba(255,255,255,0.04),
+    var(--elevate-2);
+}
+
+.gradient-border {
+  position: relative;
+  border-radius: inherit;
+}
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--accent-glow), transparent 40%, var(--ink-blue-glow));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ============ AURORA MOTION ============ */
+/* Slow drifting blobs — gives the ambient fields real motion instead of a static painted gradient. */
+@keyframes auroraDrift1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(40px, 30px) scale(1.15); }
+}
+@keyframes auroraDrift2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-35px, 25px) scale(1.1); }
+}
+@keyframes auroraDrift3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(20px, -30px) scale(1.2); }
+}
+.ambient-blob-1 { animation: auroraDrift1 18s ease-in-out infinite; }
+.ambient-blob-2 { animation: auroraDrift2 22s ease-in-out infinite; }
+.ambient-blob-3 { animation: auroraDrift3 16s ease-in-out infinite; }
+
+/* ============ LIQUID GLASS CARD VARIANT ============ */
+/* A richer glass treatment than `.glass` — layered blur + saturation + a soft top sheen +
+   gradient edge, reserved for a handful of premium touch points (skill/contact tiles on hover,
+   the chat window) rather than blanket-applied to every surface. */
+.glass-liquid {
+  position: relative;
+  background: linear-gradient(160deg, rgba(255,255,255,0.55), rgba(255,255,255,0.18));
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255,255,255,0.4);
+  box-shadow: var(--elevate-2), inset 0 1px 0 0 rgba(255,255,255,0.6);
+}
+[data-theme="dark"] .glass-liquid {
+  background: linear-gradient(160deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02));
+  border-color: rgba(255,255,255,0.08);
+  box-shadow: var(--elevate-2), inset 0 1px 0 0 rgba(255,255,255,0.05);
+}
+
+/* ============ TILT CARD ============ */
+/* Cursor-aware 3D tilt for featured project cards — a deliberate addition this round per
+   explicit request for a more "animatic, premium" feel. Kept subtle (max ~7deg) and JS-driven
+   so it can be fully disabled for touch devices and prefers-reduced-motion (see TiltCard.tsx). */
+.tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 0.15s ease-out, box-shadow 0.3s var(--ease-standard);
+  will-change: transform;
+}
+.tilt-card-shine {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,0.14), transparent 55%);
+  opacity: 0;
+  transition: opacity 0.25s ease-out;
+  pointer-events: none;
+}
+.tilt-card:hover .tilt-card-shine, .tilt-card:focus-within .tilt-card-shine {
+  opacity: 1;
+}
+[data-theme="dark"] .tilt-card-shine {
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,0.08), transparent 55%);
+}
+
+/* ============ GRAIN TEXTURE ============ */
+/* A very subtle film-grain overlay for a less "flat-vector-AI" finish. Fixed, non-interactive,
+   extremely low opacity — meant to be felt, not seen. */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+[data-theme="dark"] .grain-overlay { opacity: 0.05; }
+
+/* ============ SCROLL PROGRESS ============ */
+.scroll-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  z-index: 1600;
+  background: transparent;
+  transform-origin: left;
+}
+.scroll-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--ink-blue));
+  transform-origin: left;
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-blob-1, .ambient-blob-2, .ambient-blob-3 { animation: none; }
+}
+
+/* ============ GRADIENT TEXT ============ */
+@keyframes gradientSweep {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+.gradient-text-accent {
+  background: linear-gradient(90deg, var(--accent), var(--ink-blue-light), var(--accent-light), var(--accent));
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientSweep 6s ease-in-out infinite;
+}
