@@ -5,6 +5,25 @@ Next.js 14 (App Router) · TypeScript strict · Tailwind CSS · Framer Motion ·
 Built directly against the master spec. `npm run build` and `npm run lint` both pass clean —
 zero TypeScript errors, zero ESLint warnings, verified in a real build, not asserted.
 
+
+## Design tools — React Bits + MotionSites
+
+The Selected Work cards now use an adapted React Bits `SpotlightCard`, tuned
+to the portfolio's existing warm editorial palette and light/dark CSS tokens.
+The React Bits registry is configured in `components.json` for future
+TypeScript + Tailwind components. No extra animation dependency was added for
+SpotlightCard.
+
+MotionSites Studio is configured as a project-scoped Codex MCP server in
+`.codex/config.toml`. It uses OAuth and needs one user authorization step:
+`codex mcp login motionsites`, or authenticate it from the ChatGPT desktop /
+Codex MCP server settings. ChatGPT web does not automatically load local
+`.codex/config.toml` files.
+
+See [docs/DESIGN_TOOLS.md](docs/DESIGN_TOOLS.md) for installation, sign-in and
+usage instructions, and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for
+the React Bits license attribution.
+
 ## Changelog — round 3 (premium visual pass)
 
 - **Fixed the Windows dev-server crash**: `/api/chat` was declared `runtime = "edge"`, and Next
