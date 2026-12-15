@@ -1,0 +1,4 @@
+[mcp_servers.motionsites]
+url = "https://studio.motionsites.ai/api/mcp"
+enabled = true
+default_tools_approval_mode = "prompt"
