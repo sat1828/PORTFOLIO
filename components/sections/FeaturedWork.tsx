@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Reveal from "@/components/ui/Reveal";
 import AmbientField from "@/components/ui/AmbientField";
-import TiltCard from "@/components/ui/TiltCard";
+import SpotlightCard from "@/components/ui/SpotlightCard";
 import { ProjectSVG } from "@/components/ui/ProjectSVGs";
 import ProjectModal from "./ProjectModal";
 import { featuredProjects, type FeaturedProject } from "@/data/projects";
@@ -31,7 +31,14 @@ export default function FeaturedWork() {
           const c = project.accent === "inkblue" ? "var(--ink-blue)" : "var(--accent)";
           return (
             <Reveal key={project.id} index={i}>
-              <TiltCard
+              <SpotlightCard
+                spotlightColor={c}
+                intensity={0.18}
+                spotlightSize={260}
+                borderGlow={0.38}
+                proximity={88}
+                smoothing={0.34}
+                flare={false}
                 className="card-lift gradient-border group flex h-full cursor-pointer flex-col overflow-hidden rounded-lg"
                 style={{ background: "var(--surface)", border: "1px solid var(--border)" }}
                 onClick={() => setActive(project)}
@@ -128,7 +135,7 @@ export default function FeaturedWork() {
                     )}
                   </div>
                 </div>
-              </TiltCard>
+              </SpotlightCard>
             </Reveal>
           );
         })}
